@@ -48,7 +48,7 @@ while true; do
 	#
 	# Interprets the IP family;
 	# Only valid values are ipv4/ipv6.
-	[[ -n "${fields[0]}" ]] && rich_rule+="rule family=\"${fields[0]}\" "
+	[[ -n ${fields[0]} ]] && rich_rule+="rule family=\"${fields[0]}\" "
 	if [[ "${fields[0]}" =~ ^ipv[46]$ ]]; then
 		plaintext="Set an ${fields[0]} rule which "
 	else
@@ -57,8 +57,8 @@ while true; do
 	#
 	# Interprets the source IP
 	# Uses `ip route get` as a linter for IP addresses.
-	[[ -n "${fields[1]}" ]] && rich_rule+="source address=\"${fields[1]}\" "
-	if [[ -z "${fields[1]}" ]]; then
+	[[ -n ${fields[1]} ]] && rich_rule+="source address=\"${fields[1]}\" "
+	if [[ -z ${fields[1]} ]]; then
 		plaintext+='finds requests from anywhere, '
 	elif
 		ip route get "${fields[1]}" &>/dev/null
@@ -72,20 +72,20 @@ while true; do
 	#
 	# Interprets the source port
 	# The lowest port number is 0 (exclusive) and 2^16 - 1 (inclusive).
-	[[ -n "${fields[2]}" ]] && rich_rule+="source-port port=\"${fields[2]}\" "
+	[[ -n ${fields[2]} ]] && rich_rule+="source-port port=\"${fields[2]}\" "
 	if [[ "${fields[2]}" =~ ^[0-9]{1,5}$ && "${fields[2]}" -gt 0 && "${fields[2]}" -le 65535 ]]; then
 		plaintext+="port ${fields[2]}, "
-	elif [[ -z "${fields[2]}" ]]; then
+	elif [[ -z ${fields[2]} ]]; then
 		plaintext+="coming from any port, "
 	else
 		plaintext+="port N/A, "
 	fi
 	#
 	# Interprets the dest. IP, while transcribing it after trascribing the dest. port to prioritize sentence flow.
-	[[ -n "${fields[3]}" ]] && rich_rule+="destination address=\"${fields[3]}\" "
-	if [[ "${fields[4]}" =~ ^[0-9]{1,5}$ && "${fields[4]}" -gt 0 && "${fields[4]}" -le 65535 ]]; then
+	[[ -n ${fields[3]} ]] && rich_rule+="destination address=\"${fields[3]}\" "
+	if [[ ${fields[4]} =~ ^[0-9]{1,5}$ && "${fields[4]}" -gt 0 && "${fields[4]}" -le 65535 ]]; then
 		plaintext+="en route to port ${fields[4]} "
-	elif [[ -z "${fields[4]}" ]]; then
+	elif [[ -z ${fields[4]} ]]; then
 		plaintext+="en route to any port "
 	else
 		plaintext+="en route to port N/A "
@@ -93,7 +93,7 @@ while true; do
 	[[ -n "${fields[4]}" ]] && rich_rule+="port port=\"${fields[4]}\" "
 	#
 	# Transcribe the dest. IP
-	if [[ -z "${fields[3]}" ]]; then
+	if [[ -z ${fields[3]} ]]; then
 		plaintext+='of any IP '
 	elif
 		ip route get "${fields[3]}" &>/dev/null
@@ -106,7 +106,7 @@ while true; do
 	fi
 	#
 	# Transcribes and interprets the protocol; Only valid options are TCP/UDP.
-	[[ -n "${fields[5]}" ]] && rich_rule+="protocol=\"${fields[5]}\" "
+	[[ -n ${fields[5]} ]] && rich_rule+="protocol=\"${fields[5]}\" "
 	if [[ "${fields[5]}" =~ ^(udp|tcp)$ ]]; then
 		plaintext+="with the ${fields[5]} protocol "
 	elif [[ -z "${fields[5]}" ]]; then
@@ -117,7 +117,7 @@ while true; do
 	#
 	# Interprets the action;
 	# Only valid options are accept/reject/drop.
-	[[ -n "${fields[6]}" ]] && rich_rule+="${fields[6]}"
+	[[ -n ${fields[6]} ]] && rich_rule+="${fields[6]}"
 	[[ "${fields[6]}" =~ ^(accept|reject|drop)$ ]] && plaintext+="and ${fields[6]}s it." || plaintext+="and N/As it."
 	#
 	# Closes the rule.
